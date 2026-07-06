@@ -1,0 +1,40 @@
+services:
+  backend:
+    image: registry.gitlab.com/tournaflow/tournaflow-backend-v1:latest
+    ports:
+      - "3002:3000"
+    depends_on:
+      - db
+      - rustfs
+    command: node dist/src/main.js
+    environment:
+      MONGODB_URL: ${MONGODB_URL}
+      PORT: ${PORT}
+      JWT_SECRET: ${JWT_SECRET}
+    mem_limit: 512m
+    cpus: 0.5
+
+  db:
+    image: mongo:4.4
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    mem_limit: 256m
+    cpus: 0.25
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: tournaflow-rustfs
+    environment:
+      RUSTFS_ACCESS_KEY: admin
+      RUSTFS_SECRET_KEY: password123
+    volumes:
+      - rustfs_data:/data
+    restart: always
+    mem_limit: 256m
+    cpus: 0.25
+
+volumes:
+  mongo_data:
+  rustfs_data:
