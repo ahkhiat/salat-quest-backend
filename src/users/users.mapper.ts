@@ -8,5 +8,6 @@ export class UsersMapper {
     id: user._id.toString(),
     email: user.email,
     firstname: user.firstname,
+    role: user.role,
   })
 }

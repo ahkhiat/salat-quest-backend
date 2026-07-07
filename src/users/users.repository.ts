@@ -58,6 +58,7 @@ export class UsersRepository {
       email: createUserDto.email,
       firstname: createUserDto.firstname,
       password: hashPassword,
+      role: UserRoleEnum.USER,
     })
   }
 

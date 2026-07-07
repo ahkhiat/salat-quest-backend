@@ -14,6 +14,7 @@ export class AuthService {
     private usersRepository: UsersRepository,
     private usersService: UsersService,
     private jwtService: JwtService,
+    // private nodemailerService: NodemailerService,
     private readonly encryptionService: EncryptionService,
   ) {}
 

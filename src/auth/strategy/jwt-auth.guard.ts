@@ -2,7 +2,7 @@ import { ExecutionContext, ForbiddenException, Injectable, UnauthorizedException
 import { Reflector } from '@nestjs/core'
 import { AuthGuard } from '@nestjs/passport'
 import { UserDocument } from '../../users/_utils/schemas/users.schema'
-import { UserRoleEnum } from '../../users/_utils/user-role.enum'
+import { UserRoleEnum } from 'src/users/_utils/user-role.enum'
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {

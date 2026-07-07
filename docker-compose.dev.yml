@@ -5,7 +5,6 @@ services:
       - "3000:3000"
     depends_on:
       - db
-      - rustfs
     volumes:
       - .:/app
       - /app/node_modules
@@ -17,7 +16,6 @@ services:
     restart: unless-stopped
     mem_limit: 1024m
     cpus: 0.5
-
     
   db:
     image: mongo:4.4
@@ -29,21 +27,6 @@ services:
     mem_limit: 256m
     cpus: 0.25
     
-  rustfs:
-    image: rustfs/rustfs:latest
-    ports:
-      - "9020:9000"
-      - "9030:9001"
-    environment:
-      RUSTFS_ACCESS_KEY: admin
-      RUSTFS_SECRET_KEY: password123
-    volumes:
-      - rustfs_data:/data
-    restart: always
-    mem_limit: 256m
-    cpus: 0.25
-
     
 volumes:
   mongo_data:
-  rustfs_data:

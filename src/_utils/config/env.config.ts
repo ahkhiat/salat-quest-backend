@@ -21,7 +21,7 @@ export class EnvironmentVariables {
   MONGODB_URL!: string
 
   @IsString()
-  MONGODB_DBNAME: string = 'tournaflow'
+  MONGODB_DBNAME: string
 
   @IsString()
   @Optional()

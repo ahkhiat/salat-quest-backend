@@ -1,11 +1,11 @@
 version: "3"
 
 vars:
-  IMAGE: registry.gitlab.com/tournaflow/tournaflow-backend-v1
+  IMAGE: registry.gitlab.com/salat-quest/tournaflow-backend-v1
   TAG: latest
   VPS_USER: ahkhiat
   VPS_HOST: 82.65.74.16
-  VPS_PATH: /var/www/tournaflow
+  VPS_PATH: /var/www/salat-quest
   VPS_PORT: 55222
 
 tasks:
@@ -32,40 +32,14 @@ tasks:
     cmds:
       - docker compose down -v
 
-  rebuild:
-    desc: Stack reset
-    cmds:
-      - task down
-      - task build
-      - task up
-
   dev:
     desc: start dev environment
     cmd: docker compose --env-file .env.docker -f docker-compose.dev.yml up
-
-  deploy:
-    desc: install build & docker up
-    cmds:
-      - task install
-      - task build
-      - docker compose up -d
-
-  logs:
-    desc: Logs (SERVICE=backend|db|rustfs)
-    cmds:
-      - docker compose logs -f {{.SERVICE | default ""}}
-
-  restart:
-    desc: Down & up
-    cmds:
-      - docker compose down
-      - docker compose up -d
 
   stop:
     desc: Down
     cmds:
       - docker compose down
-
       
   lint:
     desc: Lint in container
@@ -79,40 +53,14 @@ tasks:
       - task test
       - task build
       
-  push:
-    desc: Build & push image at Gitlab Registry
-    cmds:
-      - task build
-      - docker push {{.IMAGE}}:{{.TAG}}
       
   scp_env:
     desc: Send .env on Server
     cmds:
       - scp -P {{.VPS_PORT}} .env {{.VPS_USER}}@{{.VPS_HOST}}:{{.VPS_PATH}}/
-
       
-  deploy_remote:
-    desc: Deploy on Server
-    cmds:
-      - scp -P {{.VPS_PORT}} docker-compose.yml {{.VPS_USER}}@{{.VPS_HOST}}:{{.VPS_PATH}}/
-      - scp -P {{.VPS_PORT}} .env {{.VPS_USER}}@{{.VPS_HOST}}:{{.VPS_PATH}}/
-      - ssh -p {{.VPS_PORT}} {{.VPS_USER}}@{{.VPS_HOST}} "cd {{.VPS_PATH}} && docker compose pull && docker compose up -d"
-      
-  deploy_full:
-    desc: Local pipeline + deploy on Server
-    cmds:
-      - task ci
-      - task push
-      - task deploy_remote
-
-  git-push:
-    desc: Commit and push current branch
-    cmds:
-      - git add .
-      - git commit -m "{{.MSG}}"
-      - git push
   
-  git-push-with-u:
+  git-push:
     desc: Commit and push current branch
     cmds:
       - git add .

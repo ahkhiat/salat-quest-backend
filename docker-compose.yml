@@ -1,6 +1,6 @@
 services:
   backend:
-    image: registry.gitlab.com/tournaflow/tournaflow-backend-v1:latest
+    image: ghcr.io/ahkhiat/salat-quest-backend-v1:latest
     ports:
       - "3002:3000"
     depends_on:
@@ -23,18 +23,5 @@ services:
     mem_limit: 256m
     cpus: 0.25
 
-  rustfs:
-    image: rustfs/rustfs:latest
-    container_name: tournaflow-rustfs
-    environment:
-      RUSTFS_ACCESS_KEY: admin
-      RUSTFS_SECRET_KEY: password123
-    volumes:
-      - rustfs_data:/data
-    restart: always
-    mem_limit: 256m
-    cpus: 0.25
-
 volumes:
   mongo_data:
-  rustfs_data:

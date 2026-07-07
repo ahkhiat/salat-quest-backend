@@ -20,8 +20,8 @@ async function bootstrap() {
   app.useGlobalInterceptors(new DebugInterceptor())
 
   const config = new DocumentBuilder()
-    .setTitle('tournaflow API')
-    .setDescription('Routes description of the tournaflow API')
+    .setTitle('Salat Quest API')
+    .setDescription('Routes description of the Salat Quest API')
     .setVersion('1.0')
     .addBearerAuth()
     .build()

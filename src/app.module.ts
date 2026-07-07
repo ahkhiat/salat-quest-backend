@@ -4,10 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose'
 import { EnvironmentVariables, validateEnv } from './_utils/config/env.config'
 import { AppController } from './app.controller'
 import { AuthModule } from './auth/auth.module'
-import { ClubJoinRequestsModule } from './club-join-request/club-join-request.module'
-import { ClubsModule } from './clubs/clubs.module'
 import { HealthController } from './health.controller'
-import { TournamentsModule } from './tournaments/tournaments.module'
 import { UsersModule } from './users/users.module'
 
 @Module({

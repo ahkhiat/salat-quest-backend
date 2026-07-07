@@ -21,6 +21,9 @@ export class User {
   @Prop({ type: Date, default: null })
   recoveryTokenExpires: Date | null
 
+  @Prop({ enum: UserRoleEnum, default: UserRoleEnum.USER })
+  role: UserRoleEnum
+
   @Prop({ type: Date, default: null })
   deletedAt: Date | null
 }
